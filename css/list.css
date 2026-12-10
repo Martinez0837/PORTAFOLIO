@@ -1,0 +1,15 @@
+/* ===== Listado: barra, filtros y búsqueda ===== */
+/* LISTADO */
+/* Contenedor central de la sección de proyectos */
+main{max-width:1200px;margin:0 auto;padding:60px 20px 90px}
+/* Fila que reúne título, filtros, búsqueda y botones */
+.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.bar h2{font-size:clamp(2.2rem,6vw,3.8rem);font-style:italic;text-shadow:4px 4px 0 var(--orange)}
+/* Filtros por tecnología */
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+/* Botón de filtro; el activo se pinta amarillo */
+.chip{cursor:pointer;border:3px solid #fff;background:#050505;padding:6px 16px;font-family:Bungee;font-size:.8rem;transform:skewX(-10deg);transition:.15s}
+.chip:hover{background:var(--blue)}
+.chip[aria-pressed="true"]{background:var(--yel);color:#050505;border-color:#050505;box-shadow:4px 4px 0 var(--red)}
+/* Caja de búsqueda */
+.search{background:#000;border:3px solid #fff;padding:10px 14px;min-width:220px}

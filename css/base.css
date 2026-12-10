@@ -1,0 +1,33 @@
+/* ===== Variables, reset y botones ===== */
+/* Variables de color: cambia aquí la paleta de toda la página */
+:root,:root[data-theme="dark"]{--bg:#050505;--panel:#0d0d14;--line:#26263a;--text:#fff;--muted:#b4b8d6;--orange:#ff5500;--yel:#ffe600;--blue:#0066ff;--red:#ff1a1a;color-scheme:dark}
+/* Mantiene el tema oscuro aunque el sistema esté en modo claro */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050505;--text:#fff}}
+/* Reset: quita márgenes y hace que el padding no agrande las cajas */
+*{box-sizing:border-box;margin:0}
+/* Respeta las zonas seguras del celular (muesca y barra inferior) */
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Desplazamiento suave al ir a una sección */
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+/* Fondo con franjas diagonales y tipografía base */
+body{background:repeating-linear-gradient(-45deg,#050505 0 22px,#09090d 22px 44px);color:var(--text);font-family:Rubik,system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+/* Los títulos usan la fuente Bungee */
+h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400}
+button,input,select,textarea{font:inherit;color:inherit}
+/* Borde amarillo visible al navegar con el teclado (accesibilidad) */
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+
+/* BOTONES */
+/* Botón principal: paralelogramo con sombra dura que se mueve al pasar el mouse */
+.btn{cursor:pointer;border:3px solid #050505;padding:13px 24px;font-family:Bungee;font-size:.95rem;background:var(--yel);color:#050505;transform:skewX(-10deg);box-shadow:5px 5px 0 var(--red);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:skewX(-10deg) translate(-3px,-3px);box-shadow:9px 9px 0 var(--red)}
+.btn:active{transform:skewX(-10deg) translate(3px,3px);box-shadow:1px 1px 0 var(--red)}
+/* Variantes del botón: azul y "ghost" (solo contorno) */
+.btn.blue{background:var(--blue);color:#fff;border-color:#fff;box-shadow:5px 5px 0 #050505}
+.btn.blue:hover{box-shadow:9px 9px 0 #050505}
+.btn.ghost{background:#050505;color:#fff;border-color:#fff;box-shadow:5px 5px 0 var(--blue)}
+/* Fila de botones centrada que se acomoda en pantallas pequeñas */
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* Si la persona pidió menos movimiento en su sistema, se apagan las animaciones */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

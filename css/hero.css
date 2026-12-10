@@ -1,0 +1,58 @@
+/* ===== Portada: pista, llamas, título, cintas ===== */
+/* PORTADA */
+/* Contenedor de la portada: ocupa toda la pantalla con fondo degradado negro a naranja */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:60px 20px calc(18vw + 80px);overflow:hidden;
+  background:linear-gradient(180deg,#050505 0%,#12040a 45%,#6a0d00 85%,#ff3d00 100%)}
+/* Bandas diagonales azul y naranja del fondo */
+.slash{position:absolute;top:-20%;bottom:-20%;left:-12%;width:46%;background:linear-gradient(90deg,#0044cc,#0077ff);transform:skewX(-18deg);opacity:.5}
+.slash.o{left:auto;right:-14%;width:30%;background:linear-gradient(90deg,#ff5500,#ff9d00);opacity:.35}
+/* Líneas de velocidad (las crea js/hero.js y cruzan la pantalla) */
+.sl{position:absolute;left:-500px;height:3px;background:linear-gradient(90deg,transparent,#fff);animation:zoom linear infinite}
+@keyframes zoom{to{transform:translateX(calc(100vw + 1000px))}}
+/* Canvas donde se dibujan las brasas */
+#aura{position:absolute;inset:0;width:100%;height:100%}
+/* Capas de llamas: .b va detrás de la pista y .fr delante */
+.flames{position:absolute;left:0;bottom:0;width:100%;pointer-events:none}
+.flames.b{height:270px;z-index:1}
+.flames.fr{height:150px;z-index:3}
+/* Cada llama parpadea cambiando de altura e inclinación */
+.f{fill:url(#fg);transform-box:fill-box;transform-origin:50% 100%;animation:flick .35s ease-in-out infinite alternate}
+.fb{fill:url(#fg2)}
+@keyframes flick{from{transform:scaleY(.7) skewX(-6deg)}to{transform:scaleY(1.15) skewX(6deg)}}
+/* Pista naranja con looping (SVG); el brillo viene del drop-shadow */
+.track{position:absolute;left:0;bottom:40px;width:100%;height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 0 14px #ff5500)}
+/* Contenido central de la portada; vibra como un motor encendido */
+.hero-in{position:relative;z-index:4;max-width:980px;animation:rumble .09s linear infinite .8s}
+@keyframes rumble{25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}}
+/* Título gigante y editable; entra con un golpe (animación slamin) */
+.hero h1{font-size:clamp(2.8rem,12.5vw,9.5rem);line-height:.92;font-style:italic;color:var(--yel);cursor:text;outline-offset:10px;
+  -webkit-text-stroke:3px #050505;paint-order:stroke fill;text-shadow:6px 6px 0 var(--red),12px 12px 0 #050505;transform:rotate(-3deg);animation:slamin .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes slamin{0%{transform:scale(3.2) rotate(-3deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
+/* Frase editable debajo del título */
+.hero p{margin:30px auto 28px;max-width:34ch;color:#fff;font-weight:700;font-size:1.25rem;cursor:text;text-shadow:2px 2px 0 #050505,0 0 18px #000}
+/* Placa de "Velocidad total" */
+.power{display:inline-flex;gap:12px;align-items:baseline;background:#050505;border:3px solid var(--yel);padding:8px 22px;margin-bottom:26px;transform:skewX(-10deg);box-shadow:6px 6px 0 var(--blue)}
+.power span{font-family:Bungee;font-size:.85rem;color:var(--muted)}
+.power b{font-family:Bungee;font-size:2.4rem;color:var(--yel)}
+/* Rueda que gira; al hacerle clic lanza brasas */
+.wheel{position:absolute;z-index:4;right:6%;top:12%;width:84px;cursor:pointer}
+.wheel svg{display:block;animation:rot 1.2s linear infinite;filter:drop-shadow(0 6px 0 #000)}
+@keyframes rot{to{transform:rotate(360deg)}}
+/* Efecto del botón ¡Turbo!: sacudida y llamas más grandes */
+.nitro{animation:shake .08s linear 14}
+@keyframes shake{25%{transform:translate(6px,-4px)}75%{transform:translate(-6px,4px)}}
+.nitro .flames.b{transform:scaleY(1.5);transform-origin:bottom}
+/* Destello blanco de pantalla completa */
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
+#flash.go{animation:fl .5s ease-out}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+
+/* CINTAS */
+/* Cintas entre la portada y los proyectos */
+.tapes{position:relative;z-index:6;margin-top:-30px}
+/* Cinta amarilla y negra de precaución */
+.tape{height:46px;margin:0 -30px;background:repeating-linear-gradient(-45deg,var(--yel) 0 23px,#050505 23px 46px);border-block:4px solid #050505;transform:rotate(-1.5deg)}
+/* Banda naranja con texto en movimiento (marquesina) */
+.marq{margin:-8px -30px 0;background:var(--orange);color:#050505;border-block:4px solid #050505;font-family:Bungee;font-size:1.25rem;white-space:nowrap;overflow:hidden;transform:rotate(1deg);padding:6px 0}
+.marq div{display:inline-block;animation:mq 14s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}

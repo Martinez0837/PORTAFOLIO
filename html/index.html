@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Portafolio Garage</title>
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<!-- Fuentes de Google (necesitan internet) -->
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!-- Estilos (CSS), separados por sección -->
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/hero.css">
+<link rel="stylesheet" href="../css/list.css">
+<link rel="stylesheet" href="../css/cards.css">
+<link rel="stylesheet" href="../css/modal.css">
+</head>
+<body>
+
+<!-- Dibujos reutilizables (no se ven): gradientes de fuego, llama (#fl) y auto (#car) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff1a1a"/><stop offset=".4" stop-color="#ff5500"/><stop offset=".8" stop-color="#ffe600"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="fg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7a0000"/><stop offset=".6" stop-color="#ff1a1a"/><stop offset="1" stop-color="#ff7a00"/></linearGradient>
+  </defs>
+  <symbol id="fl" viewBox="0 0 40 80" preserveAspectRatio="none"><path d="M20 2C22 22 38 34 38 56C38 70 30 78 20 78C10 78 2 70 2 56C2 44 10 38 14 26C16 34 18 36 20 2Z"/></symbol>
+  <symbol id="car" viewBox="0 0 162 60">
+    <path fill="currentColor" d="M4 42C4 36 10 33 18 32L44 28 62 12C65 9 69 8 74 8H108C114 8 118 10 122 15L132 28 150 32C156 33 158 37 158 42V46H4Z"/>
+    <path fill="#bfe6ff" d="M66 15L72 12H104C108 12 110 13 113 17L120 27H58Z"/>
+    <path d="M4 40H158" stroke="#ffe600" stroke-width="3"/>
+    <circle cx="153" cy="37" r="3" fill="#fff6b0"/>
+    <circle cx="36" cy="46" r="11" fill="#050505" stroke="#fff" stroke-width="2"/><circle cx="36" cy="46" r="4" fill="#ff5500"/>
+    <circle cx="126" cy="46" r="11" fill="#050505" stroke="#fff" stroke-width="2"/><circle cx="126" cy="46" r="4" fill="#ff5500"/>
+  </symbol>
+</svg>
+<!-- Destello blanco del botón Turbo -->
+<div id="flash"></div>
+
+<!-- PORTADA -->
+<header class="hero" id="hero">
+  <!-- Bandas diagonales del fondo -->
+  <div class="slash"></div><div class="slash o"></div>
+  <!-- Líneas de velocidad (las crea js/hero.js) -->
+  <div id="lines"></div>
+  <!-- Canvas de brasas -->
+  <canvas id="aura"></canvas>
+  <!-- Llamas de atrás -->
+  <svg class="flames b" id="flamesB" viewBox="0 0 1200 270" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <!-- Pista con looping y 3 autos. Para cambiar el color de un auto edita "color:" en su grupo -->
+  <svg class="track" viewBox="0 0 1600 300" aria-hidden="true">
+    <defs><path id="trk" d="M-80 268H1120C1230 268 1290 230 1290 170C1290 105 1245 70 1195 70C1145 70 1100 105 1100 170C1100 235 1160 268 1240 268H1700"/></defs>
+    <use href="#trk" fill="none" stroke="#050505" stroke-width="36" stroke-linecap="round"/>
+    <use href="#trk" fill="none" stroke="#ff5500" stroke-width="26"/>
+    <use href="#trk" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="18 14"/>
+    <g><animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#trk"/></animateMotion><g transform="translate(-72,-64) scale(.9)" style="color:#ff1a1a"><use href="#car" width="162" height="60"/></g></g>
+    <g><animateMotion dur="3.6s" begin="-1.2s" repeatCount="indefinite" rotate="auto"><mpath href="#trk"/></animateMotion><g transform="translate(-72,-64) scale(.9)" style="color:#ffe600"><use href="#car" width="162" height="60"/></g></g>
+    <g><animateMotion dur="3.6s" begin="-2.4s" repeatCount="indefinite" rotate="auto"><mpath href="#trk"/></animateMotion><g transform="translate(-72,-64) scale(.9)" style="color:#0077ff"><use href="#car" width="162" height="60"/></g></g>
+  </svg>
+  <!-- Llamas de adelante -->
+  <svg class="flames fr" id="flamesF" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <!-- Contenido central: velocidad total, título, frase y botones -->
+  <div class="hero-in">
+    <div class="power"><span>Velocidad total</span><b id="pl">0</b><span>km/h</span></div>
+    <!-- Título y frase editables: haz clic sobre ellos en la página para cambiarlos -->
+    <h1 id="ttl" data-d="Mi Portafolio" contenteditable="true" spellcheck="false" title="Haz clic para editar">Mi Portafolio</h1>
+    <p id="sub" data-d="Proyectos a máxima velocidad. Sin frenos." contenteditable="true" spellcheck="false" title="Haz clic para editar">Proyectos a máxima velocidad. Sin frenos.</p>
+    <div class="hero-btns">
+      <button class="btn" id="turbo">¡Turbo!</button>
+      <button class="btn blue" id="heroAdd">Agregar proyecto</button>
+    </div>
+  </div>
+  <!-- Rueda clicable -->
+  <div class="wheel" id="wheel" title="¡Hazla girar!"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#050505" stroke="#fff" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="#cfd6ff"/><circle cx="50" cy="50" r="22" fill="#ff5500"/><path d="M50 28V72M28 50H72M34 34L66 66M66 34L34 66" stroke="#050505" stroke-width="5"/><circle cx="50" cy="50" r="6" fill="#ffe600"/></svg></div>
+</header>
+
+<!-- Cintas de precaución y banda con texto en movimiento -->
+<div class="tapes"><div class="tape"></div><div class="marq"><div id="mq"></div></div></div>
+
+<!-- LISTADO DE PROYECTOS -->
+<main id="proyectos">
+  <div class="bar">
+    <h2>Mi colección</h2>
+    <input class="search" id="q" type="search" placeholder="Buscar proyecto o tecnología" aria-label="Buscar proyectos">
+  </div>
+  <div class="bar">
+    <div class="filters" id="filters"></div>
+    <div class="hero-btns">
+      <button class="btn" id="add">Nuevo proyecto</button>
+    </div>
+  </div>
+  <!-- Aquí js/projects.js dibuja las tarjetas -->
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- FORMULARIO para agregar o editar proyectos -->
+<dialog id="dlg">
+  <div class="mf">
+    <h2 id="dtitle">Nuevo proyecto</h2>
+    <label>Título<input id="f-title" maxlength="50"></label>
+    <label>Descripción<textarea id="f-desc" maxlength="220"></textarea></label>
+    <label>Color de la tarjeta
+      <select id="f-cat">
+        <option value="fuego">🔥 Fuego (naranja)</option>
+        <option value="turbo">🏁 Turbo (azul)</option>
+        <option value="neon">⚡ Neón (verde)</option>
+      </select>
+    </label>
+    <label>Tecnologías (separadas por coma)<input id="f-tags" placeholder="React, Node, CSS"></label>
+    <label>Enlace de tu proyecto<input id="f-link" placeholder="https://mi-proyecto.com"></label>
+    <label>Imagen del proyecto (captura o logo)<input id="f-img" type="file" accept="image/*"></label>
+    <div class="imgprev" id="prev"></div>
+    <label>Progreso: <span id="f-pv">50</span>%<input id="f-prog" type="range" min="0" max="100" value="50"></label>
+    <div class="row">
+      <button class="btn ghost" id="cancel">Cancelar</button>
+      <button class="btn" id="save">Guardar</button>
+    </div>
+  </div>
+</dialog>
+<!-- Aviso temporal -->
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Scripts (JS): el orden importa, no lo cambies -->
+<script src="../js/data.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/projects.js"></script>
+<script src="../js/modal.js"></script>
+<script src="../js/hero.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

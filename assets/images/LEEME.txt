@@ -1,0 +1,3 @@
+Guarda aquí las capturas o logos de tus proyectos.
+Por ahora la página recibe las imágenes desde el formulario (botón "Imagen del proyecto"),
+y las guarda en el navegador.
